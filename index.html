@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京都嵐山オーディオガイド — Website preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+	:root {
+		--red: #B1403E;
+		--red-dark: #71191A;
+		--gold: #B6921A;
+		--cream: #FBFAF5;
+		--ink: #2b2522;
+		--muted: #6f6660;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; }
+	body {
+		background: var(--cream);
+		color: var(--ink);
+		font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+		line-height: 1.6;
+	}
+	header {
+		background: var(--red-dark);
+		color: #fff;
+		padding: 56px 24px 48px;
+		text-align: center;
+		border-bottom: 4px solid var(--gold);
+	}
+	header .kicker {
+		font-family: "Marcellus", serif;
+		letter-spacing: .18em;
+		text-transform: uppercase;
+		font-size: 13px;
+		color: #e9d9a6;
+		margin: 0 0 14px;
+	}
+	header h1 {
+		font-family: "Zen Old Mincho", serif;
+		font-weight: 700;
+		font-size: clamp(26px, 4vw, 40px);
+		letter-spacing: .08em;
+		margin: 0;
+	}
+	header .sub {
+		font-family: "Marcellus", serif;
+		font-size: clamp(16px, 2vw, 20px);
+		margin: 10px 0 0;
+		opacity: .9;
+	}
+	main {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 40px 24px 64px;
+	}
+	.note {
+		background: #fff;
+		border-left: 4px solid var(--gold);
+		padding: 14px 18px;
+		font-size: 14px;
+		color: var(--muted);
+		margin: 0 0 40px;
+	}
+	.note p { margin: 0; }
+	.note p + p { margin-top: 4px; }
+	h2 {
+		font-family: "Zen Old Mincho", serif;
+		font-size: 22px;
+		margin: 0 0 4px;
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	h2 span {
+		font-family: "Marcellus", serif;
+		font-size: 15px;
+		color: var(--muted);
+		font-weight: 400;
+	}
+	section { margin-bottom: 44px; }
+	.rule { height: 1px; background: #e4dccb; margin: 10px 0 20px; }
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: 22px;
+	}
+	.grid.wide { grid-template-columns: minmax(0, 1fr); }
+	a.card {
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		color: inherit;
+		text-decoration: none;
+		border-radius: 6px;
+		overflow: hidden;
+		box-shadow: 0 1px 3px rgba(60, 40, 20, .12);
+		transition: transform .2s ease, box-shadow .2s ease;
+	}
+	a.card:hover, a.card:focus-visible {
+		transform: translateY(-3px);
+		box-shadow: 0 8px 22px rgba(60, 40, 20, .18);
+	}
+	a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+	.thumb {
+		aspect-ratio: 16 / 10;
+		background: #ddd center / cover no-repeat;
+	}
+	.wide .thumb { aspect-ratio: 21 / 8; }
+	.body { padding: 16px 18px 18px; }
+	.body h3 {
+		font-family: "Zen Old Mincho", serif;
+		font-size: 18px;
+		margin: 0;
+	}
+	.body .en {
+		font-family: "Marcellus", serif;
+		color: var(--red);
+		font-size: 15px;
+		margin: 2px 0 8px;
+	}
+	.body p.desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+	.tag {
+		display: inline-block;
+		font-size: 11px;
+		letter-spacing: .04em;
+		background: #f3ead2;
+		color: #7a5f12;
+		padding: 2px 8px;
+		border-radius: 999px;
+		margin-top: 10px;
+	}
+	footer {
+		text-align: center;
+		font-size: 12px;
+		color: var(--muted);
+		padding: 0 24px 40px;
+	}
+</style>
+</head>
+<body>
+<header>
+	<p class="kicker">Website preview</p>
+	<h1>京都嵐山オーディオガイド</h1>
+	<p class="sub">Kyoto Arashiyama Audio Guide</p>
+</header>
+
+<main>
+	<div class="note">
+		<p>制作中のプレビューです。各ページ左下の「← Index」でこの一覧に戻れます。</p>
+		<p>Work-in-progress preview. Use “← Index” at the bottom left of each page to come back here.</p>
+	</div>
+
+	<section>
+		<h2>日本語サイト <span>Japanese site</span></h2>
+		<div class="rule"></div>
+		<div class="grid wide">
+			<a class="card" href="site/index.html">
+				<div class="thumb" style="background-image:url('site/wp-content/uploads/2026/11/hero-bg-1024x705.jpg')"></div>
+				<div class="body">
+					<h3>トップページ</h3>
+					<p class="en">Top page</p>
+					<p class="desc">PC・スマートフォン対応 / Desktop &amp; mobile</p>
+				</div>
+			</a>
+		</div>
+	</section>
+
+	<section>
+		<h2>英語サイト <span>English site</span></h2>
+		<div class="rule"></div>
+		<div class="grid">
+			<a class="card" href="site/en/index.html">
+				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/01-printemps.webp')"></div>
+				<div class="body">
+					<h3>ホーム</h3>
+					<p class="en">Home — Seasonal journey</p>
+					<p class="desc">スクロールで四季をめぐる / Scroll through the four seasons</p>
+					<span class="tag">PC推奨 · Best on desktop</span>
+				</div>
+			</a>
+			<a class="card" href="site/en/about/index.html">
+				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/03-automne.webp')"></div>
+				<div class="body">
+					<h3>ガイドについて</h3>
+					<p class="en">About</p>
+					<p class="desc">Guide · Locations · Access · Voices · Stamps</p>
+					<span class="tag">PC推奨 · Best on desktop</span>
+				</div>
+			</a>
+			<a class="card" href="site/en/get-the-guide/index.html">
+				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/04-hiver.webp')"></div>
+				<div class="body">
+					<h3>ダウンロード</h3>
+					<p class="en">Get the guide</p>
+					<p class="desc">App Store · Google Play</p>
+					<span class="tag">PC推奨 · Best on desktop</span>
+				</div>
+			</a>
+		</div>
+	</section>
+
+	<section>
+		<h2>英語ホーム・別案 <span>English home — alternative concept</span></h2>
+		<div class="rule"></div>
+		<div class="grid">
+			<a class="card" href="site/en/notebook/index.html">
+				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/notebook/togetsukyo-1200.webp')"></div>
+				<div class="body">
+					<h3>旅の手帖</h3>
+					<p class="en">Travel notebook</p>
+					<p class="desc">写真で綴るシンプルな縦スクロール / A simpler photo-led vertical scroll</p>
+				</div>
+			</a>
+		</div>
+	</section>
+</main>
+
+<footer>英語サイトのスマートフォン版は制作中です · English mobile version in progress</footer>
+</body>
+</html>

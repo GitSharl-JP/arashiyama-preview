@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京都嵐山オーディオガイド — Mobile preview</title>
+<script>
+	// On a real phone, open the page itself (the site is already the mobile version).
+	( function () {
+		var demo = location.hash === '#en' ? 'site/en/index.html' : 'site/index.html';
+		if ( window.matchMedia( '(max-width: 760px)' ).matches ) {
+			location.replace( demo );
+		}
+	}() );
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+	:root { --red: #B1403E; --red-dark: #71191A; --gold: #B6921A; --cream: #FBFAF5; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; }
+	body {
+		background: #2a1d1a radial-gradient(circle at 50% 40%, #4a2a25 0, #1f1513 70%);
+		font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 20px;
+		background: var(--red-dark);
+		border-bottom: 3px solid var(--gold);
+		flex: none;
+	}
+	.bar a, .bar button {
+		font: 500 14px/1 inherit;
+		font-family: inherit;
+		color: #fff;
+		text-decoration: none;
+		background: none;
+		border: 1px solid rgba(255, 255, 255, .35);
+		border-radius: 999px;
+		padding: 8px 14px;
+		cursor: pointer;
+	}
+	.bar a:hover, .bar button:hover { background: rgba(255, 255, 255, .12); }
+	.switch { display: flex; gap: 6px; }
+	.switch button[aria-pressed="true"] { background: #fff; color: var(--red-dark); border-color: #fff; }
+	.stage {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 0;
+		padding: 20px;
+	}
+	.phone {
+		width: 414px;
+		height: 868px;
+		padding: 12px;
+		border-radius: 52px;
+		background: #111;
+		box-shadow: 0 0 0 2px #3a3a3a, 0 30px 80px rgba(0, 0, 0, .55);
+		transform-origin: center center;
+		flex: none;
+	}
+	.phone iframe {
+		display: block;
+		width: 390px;
+		height: 844px;
+		border: 0;
+		border-radius: 40px;
+		background: var(--cream);
+	}
+</style>
+</head>
+<body>
+<div class="bar">
+	<a href="index.html">&#8592; Index</a>
+	<div class="switch" role="group" aria-label="Demo">
+		<button type="button" data-demo="jp">日本語</button>
+		<button type="button" data-demo="en">English</button>
+	</div>
+	<a id="desktop" href="site/index.html">PC表示 · Desktop</a>
+</div>
+<div class="stage">
+	<div class="phone"><iframe id="screen" title="Mobile preview"></iframe></div>
+</div>
+<script>
+	( function () {
+		var pages = { jp: 'site/index.html', en: 'site/en/index.html' };
+		var frame = document.getElementById( 'screen' );
+		var phone = document.querySelector( '.phone' );
+		var stage = document.querySelector( '.stage' );
+		var desktop = document.getElementById( 'desktop' );
+		var buttons = document.querySelectorAll( '[data-demo]' );
+
+		function show() {
+			var demo = location.hash === '#en' ? 'en' : 'jp';
+			frame.src = pages[ demo ];
+			desktop.href = pages[ demo ];
+			buttons.forEach( function ( b ) {
+				b.setAttribute( 'aria-pressed', String( b.dataset.demo === demo ) );
+			} );
+		}
+		function fit() {
+			var s = Math.min( 1, ( stage.clientHeight - 40 ) / 868, ( stage.clientWidth - 40 ) / 414 );
+			phone.style.transform = 'scale(' + s + ')';
+		}
+		buttons.forEach( function ( b ) {
+			b.addEventListener( 'click', function () {
+				location.hash = b.dataset.demo;
+			} );
+		} );
+		window.addEventListener( 'hashchange', show );
+		window.addEventListener( 'resize', fit );
+		show();
+		fit();
+	}() );
+</script>
+</body>
+</html>

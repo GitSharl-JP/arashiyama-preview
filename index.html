@@ -88,7 +88,7 @@
 		gap: 22px;
 	}
 	.grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
-	a.card {
+	.card {
 		display: flex;
 		flex-direction: column;
 		background: #fff;
@@ -99,11 +99,10 @@
 		box-shadow: 0 1px 3px rgba(60, 40, 20, .12);
 		transition: transform .2s ease, box-shadow .2s ease;
 	}
-	a.card:hover, a.card:focus-visible {
+	.card:hover {
 		transform: translateY(-3px);
 		box-shadow: 0 8px 22px rgba(60, 40, 20, .18);
 	}
-	a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 	.thumb {
 		aspect-ratio: 16 / 10;
 		background: #ddd center / cover no-repeat;
@@ -131,6 +130,26 @@
 		border-radius: 999px;
 		margin-top: 10px;
 	}
+	.card .thumb { display: block; }
+	.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+	.btn {
+		flex: 1 1 140px;
+		text-align: center;
+		font-size: 14px;
+		font-weight: 500;
+		text-decoration: none;
+		color: #fff;
+		background: var(--red);
+		border: 1px solid var(--red);
+		border-radius: 999px;
+		padding: 10px 14px;
+		transition: background .2s ease, color .2s ease;
+	}
+	.btn:hover, .btn:focus-visible { background: var(--red-dark); border-color: var(--red-dark); }
+	.btn.alt { background: #fff; color: var(--red); }
+	.btn.alt:hover, .btn.alt:focus-visible { background: var(--red); color: #fff; }
+	.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+	@media (max-width: 760px) { .btn:not(.alt) { display: none; } .btn { flex-basis: 100%; } }
 	footer {
 		text-align: center;
 		font-size: 12px;
@@ -153,23 +172,31 @@
 	</div>
 
 	<div class="grid two">
-		<a class="card" href="site/index.html">
-			<div class="thumb" style="background-image:url('site/wp-content/uploads/2026/11/hero-bg-1024x705.jpg')"></div>
+		<div class="card">
+			<a class="thumb" href="site/index.html" style="background-image:url('site/wp-content/uploads/2026/11/hero-bg-1024x705.jpg')" aria-label="Japanese demo"></a>
 			<div class="body">
 				<h3>日本語サイト</h3>
 				<p class="en">Japanese demo</p>
-				<p class="desc">PC・スマートフォン対応 / Desktop &amp; mobile</p>
+				<p class="desc">トップページ / Top page</p>
+				<div class="actions">
+					<a class="btn" href="site/index.html">PC表示 · Desktop</a>
+					<a class="btn alt" href="view.html#jp">スマホ表示 · Mobile</a>
+				</div>
 			</div>
-		</a>
-		<a class="card" href="site/en/index.html">
-			<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/01-printemps.webp')"></div>
+		</div>
+		<div class="card">
+			<a class="thumb" href="site/en/index.html" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/01-printemps.webp')" aria-label="English demo"></a>
 			<div class="body">
 				<h3>英語サイト</h3>
 				<p class="en">English demo</p>
 				<p class="desc">スクロールで四季をめぐる / Scroll through the four seasons</p>
-				<span class="tag">PC推奨 · Best on desktop</span>
+				<span class="tag">スマホ版は制作中 · Mobile in progress</span>
+				<div class="actions">
+					<a class="btn" href="site/en/index.html">PC表示 · Desktop</a>
+					<a class="btn alt" href="view.html#en">スマホ表示 · Mobile</a>
+				</div>
 			</div>
-		</a>
+		</div>
 	</div>
 </main>
 

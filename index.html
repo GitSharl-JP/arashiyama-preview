@@ -87,7 +87,7 @@
 		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 		gap: 22px;
 	}
-	.grid.wide { grid-template-columns: minmax(0, 1fr); }
+	.grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
 	a.card {
 		display: flex;
 		flex-direction: column;
@@ -108,11 +108,10 @@
 		aspect-ratio: 16 / 10;
 		background: #ddd center / cover no-repeat;
 	}
-	.wide .thumb { aspect-ratio: 21 / 8; }
 	.body { padding: 16px 18px 18px; }
 	.body h3 {
 		font-family: "Zen Old Mincho", serif;
-		font-size: 18px;
+		font-size: 22px;
 		margin: 0;
 	}
 	.body .en {
@@ -149,59 +148,29 @@
 
 <main>
 	<div class="note">
-		<p>制作中のプレビューです。各ページ左下の「← Index」でこの一覧に戻れます。</p>
+		<p>制作中のプレビューです。各ページ左下の「← Index」でこのページに戻れます。</p>
 		<p>Work-in-progress preview. Use “← Index” at the bottom left of each page to come back here.</p>
 	</div>
 
-	<section>
-		<h2>日本語サイト <span>Japanese site</span></h2>
-		<div class="rule"></div>
-		<div class="grid wide">
-			<a class="card" href="site/index.html">
-				<div class="thumb" style="background-image:url('site/wp-content/uploads/2026/11/hero-bg-1024x705.jpg')"></div>
-				<div class="body">
-					<h3>トップページ</h3>
-					<p class="en">Top page</p>
-					<p class="desc">PC・スマートフォン対応 / Desktop &amp; mobile</p>
-				</div>
-			</a>
-		</div>
-	</section>
-
-	<section>
-		<h2>英語サイト <span>English site</span></h2>
-		<div class="rule"></div>
-		<div class="grid">
-			<a class="card" href="site/en/index.html">
-				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/01-printemps.webp')"></div>
-				<div class="body">
-					<h3>ホーム</h3>
-					<p class="en">Home — Seasonal journey</p>
-					<p class="desc">スクロールで四季をめぐる / Scroll through the four seasons</p>
-					<span class="tag">PC推奨 · Best on desktop</span>
-				</div>
-			</a>
-			<a class="card" href="site/en/about/index.html">
-				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/03-automne.webp')"></div>
-				<div class="body">
-					<h3>ガイドについて</h3>
-					<p class="en">About</p>
-					<p class="desc">Guide · Locations · Access · Voices · Stamps</p>
-					<span class="tag">PC推奨 · Best on desktop</span>
-				</div>
-			</a>
-			<a class="card" href="site/en/get-the-guide/index.html">
-				<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/04-hiver.webp')"></div>
-				<div class="body">
-					<h3>ダウンロード</h3>
-					<p class="en">Get the guide</p>
-					<p class="desc">App Store · Google Play</p>
-					<span class="tag">PC推奨 · Best on desktop</span>
-				</div>
-			</a>
-		</div>
-	</section>
-
+	<div class="grid two">
+		<a class="card" href="site/index.html">
+			<div class="thumb" style="background-image:url('site/wp-content/uploads/2026/11/hero-bg-1024x705.jpg')"></div>
+			<div class="body">
+				<h3>日本語サイト</h3>
+				<p class="en">Japanese demo</p>
+				<p class="desc">PC・スマートフォン対応 / Desktop &amp; mobile</p>
+			</div>
+		</a>
+		<a class="card" href="site/en/index.html">
+			<div class="thumb" style="background-image:url('site/wp-content/themes/arashiyama/assets/en/landscapes/01-printemps.webp')"></div>
+			<div class="body">
+				<h3>英語サイト</h3>
+				<p class="en">English demo</p>
+				<p class="desc">スクロールで四季をめぐる / Scroll through the four seasons</p>
+				<span class="tag">PC推奨 · Best on desktop</span>
+			</div>
+		</a>
+	</div>
 </main>
 
 <footer>英語サイトのスマートフォン版は制作中です · English mobile version in progress</footer>
